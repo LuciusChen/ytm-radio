@@ -8058,12 +8058,7 @@ DESCRIPTION is used in the user error."
 
 (defun ytm-radio--current-actions-seek-seconds (arguments)
   "Return seek seconds from transient ARGUMENTS."
-  (let* ((raw (seq-some
-               (lambda (argument)
-                 (when (and (stringp argument)
-                            (string-prefix-p "--seek=" argument))
-                   (substring argument (length "--seek="))))
-               arguments))
+  (let* ((raw (transient-arg-value "--seek=" arguments))
          (seconds (and raw (ytm-radio--parse-seek-seconds raw))))
     (unless (ytm-radio--valid-seek-seconds-p seconds)
       (user-error "Current actions has no valid seek seconds"))
@@ -8088,15 +8083,15 @@ DESCRIPTION is used in the user error."
    "Options"
    ("-s" "Seek seconds" ytm-radio--current-actions-seek-step)]
   [["Playback"
-    ("SPC" "Pause/resume" ytm-radio-toggle-pause)
-    ("b" "Back" ytm-radio--current-actions-seek-backward)
-    ("f" "Forward" ytm-radio--current-actions-seek-forward)
-    ("n" "Next" ytm-radio-next)
-    ("p" "Previous" ytm-radio-previous)
+    ("SPC" "Pause/resume" ytm-radio-toggle-pause :transient t)
+    ("b" "Back" ytm-radio--current-actions-seek-backward :transient t)
+    ("f" "Forward" ytm-radio--current-actions-seek-forward :transient t)
+    ("n" "Next" ytm-radio-next :transient t)
+    ("p" "Previous" ytm-radio-previous :transient t)
     ("r" ytm-radio-cycle-repeat
-     :description ytm-radio--repeat-action-label)
+     :description ytm-radio--repeat-action-label :transient t)
     ("s" ytm-radio-toggle-shuffle
-     :description ytm-radio--shuffle-action-label)]
+     :description ytm-radio--shuffle-action-label :transient t)]
    ["Track"
     ("l" ytm-radio-like-current-track
      :description ytm-radio--current-like-action-label)

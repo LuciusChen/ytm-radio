@@ -229,6 +229,8 @@ directory, and the auth file are visible from Emacs.
   their current state in the menu labels. The menu also includes now-playing,
   queue, and seek controls. Its Options section includes `Seek seconds`
   (`-s`) for changing the current menu's back/forward seek amount.
+  Playback controls keep the menu open. For example, press `A - s`, enter
+  a step in seconds, then use `f` and `b` repeatedly. Press `C-g` to leave.
 - `M-x ytm-radio-like-current-track` likes the current track or clears an
   existing like.
 - `M-x ytm-radio-dislike-current-track` dislikes the current track or clears an

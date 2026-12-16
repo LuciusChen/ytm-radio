@@ -80,6 +80,8 @@ and useful.
   runtime queue that `next`, `previous`, and the queue view use consistently.
 - Current-track actions should be fast to reach through direct bindings and a
   transient menu, while each action remains callable as a normal command.
+- Pause, seek, next, previous, repeat, and shuffle keep the menu open and
+  preserve the chosen seek step until the user leaves the menu.
 - The current-track transient menu should show stateful action state, including
   repeat mode, shuffle, like, dislike, and library, in visible action labels.
 - Browser and now-playing UI rows should truncate instead of visually wrapping
