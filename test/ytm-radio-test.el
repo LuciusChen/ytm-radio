@@ -4438,6 +4438,22 @@ STRING-PIXEL-WIDTH replaces `string-pixel-width' during rendering."
     (should (transient-get-suffix 'ytm-radio-current-actions key)))
   (should-error (transient-get-suffix 'ytm-radio-current-actions "x")))
 
+(ert-deftest ytm-radio-current-actions-reuses-seek-step-until-quit ()
+  "Successive seeks share the menu step without changing direct seeks."
+  (save-window-excursion
+    (with-temp-buffer
+      (switch-to-buffer (current-buffer))
+      (ytm-radio--mode)
+      (let ((ytm-radio-seek-step 15) seeks)
+        (cl-letf (((symbol-function 'read-number) (lambda (&rest _) 2.5))
+                  ((symbol-function 'ytm-radio-seek-forward)
+                   (lambda (step) (push step seeks)))
+                  ((symbol-function 'ytm-radio-seek-backward)
+                   (lambda (step) (push (- step) seeks))))
+          (execute-kbd-macro (kbd "A - s f b C-g")))
+        (should (equal seeks '(-2.5 2.5)))
+        (should (= ytm-radio-seek-step 15))))))
+
 (ert-deftest ytm-radio-current-actions-seek-seconds-reads-option ()
   "Read seek seconds from the current-track transient option."
   (should (= (ytm-radio--current-actions-seek-seconds '("--seek=30")) 30))
